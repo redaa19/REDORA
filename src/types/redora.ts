@@ -219,5 +219,7 @@ export interface MediaTrackMeta {
   artwork?: string;
   isLive?: boolean;
   isObjectUrl?: boolean;
+  /** Whether this radio stream can be played from a secure browser page without mixed-content blocking. */
+  verifiedHttpsCors?: boolean;
   quranMeta?: QuranTrackContext;
 }

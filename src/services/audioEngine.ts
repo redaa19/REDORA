@@ -1,5 +1,6 @@
 import { MediaTrackMeta } from '../types/redora';
 import { unlockChimeAudio } from './soundEffects';
+import { isTauriRuntime } from './tauriBridge';
 
 type AudioListener = (state: AudioEngineState) => void;
 
@@ -420,6 +421,22 @@ class RedoraAudioEngine {
 
     if (this.state.track?.isObjectUrl && this.state.track.url !== track.url) {
       URL.revokeObjectURL(this.state.track.url);
+    }
+
+    if (track.source === 'radio' && track.verifiedHttpsCors === false && !isTauriRuntime()) {
+      this.clearTimeoutGuard();
+      this.activeElement?.pause();
+      this.activeElement = null;
+      this.patch({
+        track,
+        playing: false,
+        loading: false,
+        currentTime: 0,
+        duration: 0,
+        error: 'This station redirects to an insecure HTTP stream that browsers block on HTTPS pages. Choose an HTTPS station instead.',
+        errorAr: 'تحوّل هذه الإذاعة البث إلى HTTP غير آمن، فيحجبه المتصفح داخل صفحات HTTPS. اختر إذاعة تعمل عبر HTTPS.',
+      });
+      return;
     }
 
     this.triedDirectFallback = false;
