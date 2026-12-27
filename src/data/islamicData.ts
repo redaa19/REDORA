@@ -16,10 +16,8 @@ export interface RadioStationMeta extends MediaTrackMeta {
  * - Official MP3Quran.net API v3 (`https://www.mp3quran.net/api/v3/radios?language=ar`)
  *   returns `backup.qurango.net/radio/*` stations served over HTTP/2 HTTPS with
  *   `Content-Type: audio/mpeg` and `Access-Control-Allow-Origin: *` (full Web Audio visualizer support).
- * - RadioJar streams (`8s5u5tpdtwzuv` Cairo, `0tpy1h0kxtzuv` Saudi/MP3Quran id 109082) return
- *   HTTP/2 302 -> `http://nXX.radiojar.com/...` (plain HTTP, no CORS header). They work in
- *   desktop Tauri with updated CSP (`http://*.radiojar.com`) and untainted audio routing, but
- *   HTTPS browsers may block them due to mixed content.
+ * All bundled stations use HTTPS audio endpoints with CORS enabled, so the same station list
+ * works in secure browsers and the Tauri desktop webview without mixed-content redirects.
  */
 export const QURAN_RADIOS: RadioStationMeta[] = [
   {
@@ -81,34 +79,6 @@ export const QURAN_RADIOS: RadioStationMeta[] = [
     artwork: REDORA_ASSETS.islamicPattern,
     isLive: true,
     verifiedHttpsCors: true,
-  },
-  {
-    id: 'radio-egypt',
-    title: 'Egyptian Quran Radio (Cairo)',
-    titleAr: 'إذاعة القرآن الكريم من القاهرة',
-    artist: 'Cairo Broadcast · RadioJar (HTTP redirect)',
-    artistAr: 'بث القاهرة · قد يُحجب في المتصفح (HTTP)',
-    source: 'radio',
-    url: 'https://stream.radiojar.com/8s5u5tpdtwzuv',
-    artwork: REDORA_ASSETS.islamicPattern,
-    isLive: true,
-    verifiedHttpsCors: false,
-    noteEn: 'Redirects HTTPS → HTTP (no CORS). Works best in the Windows desktop build.',
-    noteAr: 'يحوّل من HTTPS إلى HTTP بدون CORS. يعمل بشكل أفضل في تطبيق ويندوز.',
-  },
-  {
-    id: 'radio-saudi',
-    title: 'Saudi Quran Radio (Makkah)',
-    titleAr: 'إذاعة القرآن الكريم السعودية',
-    artist: 'Makkah Broadcast · RadioJar (HTTP redirect)',
-    artistAr: 'البث السعودي · قد يُحجب في المتصفح (HTTP)',
-    source: 'radio',
-    url: 'https://stream.radiojar.com/0tpy1h0kxtzuv',
-    artwork: REDORA_ASSETS.islamicPattern,
-    isLive: true,
-    verifiedHttpsCors: false,
-    noteEn: 'Redirects HTTPS → HTTP (no CORS). Works best in the Windows desktop build.',
-    noteAr: 'يحوّل من HTTPS إلى HTTP بدون CORS. يعمل بشكل أفضل في تطبيق ويندوز.',
   },
 ];
 
