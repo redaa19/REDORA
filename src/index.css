@@ -1,0 +1,421 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #0b0d12;
+  --bg-surface: #13161e;
+  --bg-elevated: #1b1f29;
+  --bg-island: #0e1016;
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --text-primary: #f5f5f2;
+  --text-secondary: #b4bac7;
+  --text-muted: #8b93a5;
+  --accent: #d94c3f;
+  --accent-secondary: #c8924a;
+  --accent-soft: rgba(217, 76, 63, 0.14);
+  --island-opacity: 0.9;
+  --island-blur: 24px;
+  --island-radius: 26px;
+  --island-width: 720px;
+  --island-height: 310px;
+  --anim-speed: 240ms;
+  --expansion-speed: 300ms;
+  --font-size-base: 14px;
+  --font-display: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+  --font-body: 'DM Sans', 'Cairo', system-ui, sans-serif;
+  --font-arabic-serif: 'Amiri', 'Cairo', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html[dir='rtl'] {
+  --font-display: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Cairo', 'DM Sans', system-ui, sans-serif;
+}
+
+html {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-scripture {
+  font-family: var(--font-arabic-serif);
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frosted glass reserved for navigation rail, Dynamic Island, and overlays */
+.redora-glass {
+  background-color: color-mix(in srgb, var(--bg-surface) calc(var(--island-opacity) * 100%), transparent);
+  backdrop-filter: blur(var(--island-blur)) saturate(1.3);
+  -webkit-backdrop-filter: blur(var(--island-blur)) saturate(1.3);
+  border-color: var(--border-subtle);
+}
+
+.redora-island-shell {
+  position: relative;
+  background-color: color-mix(in srgb, var(--bg-island) calc(var(--island-opacity) * 100%), transparent);
+  backdrop-filter: blur(var(--island-blur)) saturate(1.45);
+  -webkit-backdrop-filter: blur(var(--island-blur)) saturate(1.45);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--island-radius);
+  box-shadow:
+    0 24px 64px -18px rgba(0, 0, 0, 0.58),
+    0 6px 18px -6px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    transform var(--expansion-speed, 300ms) cubic-bezier(0.22, 1.08, 0.36, 1),
+    opacity var(--anim-speed) cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius var(--expansion-speed, 300ms) cubic-bezier(0.22, 1.08, 0.36, 1),
+    box-shadow var(--anim-speed) ease;
+}
+
+.redora-island-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.01) 26%,
+    transparent 58%
+  );
+}
+
+html.light .redora-island-shell {
+  box-shadow:
+    0 22px 54px -18px rgba(15, 23, 42, 0.18),
+    0 6px 18px -6px rgba(15, 23, 42, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+html.light .redora-island-shell::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.1) 36%,
+    transparent 70%
+  );
+}
+
+/* Minimal sleek resting capsule matching the floating desktop prayer pill */
+.redora-prayer-capsule {
+  position: relative;
+  border-radius: 9999px;
+  background:
+    radial-gradient(60% 130% at 14% 50%, rgba(167, 139, 250, 0.14) 0%, transparent 65%),
+    rgba(9, 9, 13, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 18px 44px -14px rgba(0, 0, 0, 0.78),
+    0 4px 14px -4px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  color: #f4f4f8;
+  transition: transform 200ms cubic-bezier(0.22, 1.08, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.redora-prayer-capsule:hover {
+  border-color: rgba(196, 181, 253, 0.28);
+  box-shadow:
+    0 22px 52px -14px rgba(0, 0, 0, 0.82),
+    0 0 22px -6px rgba(167, 139, 250, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+html.light .redora-prayer-capsule {
+  background:
+    radial-gradient(60% 130% at 14% 50%, rgba(124, 58, 237, 0.08) 0%, transparent 65%),
+    rgba(252, 252, 255, 0.95);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+  box-shadow:
+    0 18px 40px -14px rgba(15, 23, 42, 0.2),
+    0 4px 12px -4px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+@keyframes redora-capsule-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.redora-capsule-fade {
+  animation: redora-capsule-fade-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Single-elevation editorial panels */
+.redora-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+html.light .redora-panel {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.redora-surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Plain, high-contrast reading surface strictly for Quranic verses, hadith, and Azkar */
+.redora-scripture-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.redora-accent-btn {
+  background-color: var(--accent);
+  color: #ffffff;
+  transition: transform 150ms cubic-bezier(0.22, 1.08, 0.36, 1), filter 150ms ease;
+}
+
+.redora-accent-btn:hover {
+  filter: brightness(1.07);
+}
+
+.redora-accent-btn:active {
+  transform: scale(0.975);
+}
+
+/* Subtle tactile motion */
+@keyframes redora-spring-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.965) translateY(-4px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.006) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-island-spring {
+  animation: redora-spring-in var(--expansion-speed, 300ms) cubic-bezier(0.22, 1.08, 0.36, 1) both;
+}
+
+.animate-island-idle:hover {
+  transform: scale(1.014);
+}
+
+.animate-island-idle:active {
+  transform: scale(0.985);
+}
+
+@keyframes redora-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-redora-enter {
+  animation: redora-fade-up var(--anim-speed) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Nova-inspired live desktop stage backdrop & motion */
+.nova-stage-wall {
+  background:
+    radial-gradient(60% 55% at 24% 28%, color-mix(in srgb, #f59e0b 65%, transparent) 0%, transparent 62%),
+    radial-gradient(55% 60% at 80% 34%, color-mix(in srgb, #db2777 62%, transparent) 0%, transparent 62%),
+    radial-gradient(72% 62% at 50% 100%, color-mix(in srgb, #4f46e5 70%, transparent) 0%, transparent 72%),
+    linear-gradient(160deg, #1b1844 0%, #2a2468 100%);
+}
+
+.nova-stage-wall::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 0%, transparent 38%, rgba(0, 0, 0, 0.36));
+}
+
+.nova-stage-taskbar {
+  background: rgba(18, 18, 32, 0.56);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.nova-stage-island {
+  background: rgba(12, 12, 22, 0.64);
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 22px 48px -14px rgba(0, 0, 0, 0.72);
+  transition:
+    width 460ms cubic-bezier(0.22, 1.08, 0.36, 1),
+    min-height 420ms cubic-bezier(0.22, 1.08, 0.36, 1),
+    border-radius 420ms cubic-bezier(0.22, 1.08, 0.36, 1),
+    background-color 320ms ease;
+}
+
+.nova-marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+@keyframes nova-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.nova-marquee-track {
+  display: flex;
+  gap: 2.5rem;
+  width: max-content;
+  animation: nova-marquee-scroll 34s linear infinite;
+}
+
+.nova-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes nova-eq-bar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.nova-eq-bar {
+  transform-origin: bottom;
+  animation: nova-eq-bar 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .redora-island-shell,
+  .animate-island-spring,
+  .animate-island-idle:hover,
+  .animate-island-idle:active,
+  .animate-redora-enter,
+  .redora-accent-btn,
+  .nova-stage-island,
+  .nova-marquee-track,
+  .nova-eq-bar {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
+
+/* Minimal custom scrollbar */
+.redora-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.redora-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.redora-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+.redora-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Accessible range slider */
+input[type='range'].redora-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--border-strong);
+  outline: none;
+}
+
+input[type='range'].redora-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+input[type='range'].redora-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg-surface);
+}
+
+/* Native floating island window: fully transparent canvas so only the pill is visible */
+html.island-window,
+html.island-window body,
+html.island-window #root {
+  background: transparent !important;
+  overflow: hidden;
+}
